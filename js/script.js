@@ -429,13 +429,15 @@
     dlg = el("dialog", "modal light");   // painel claro, como o modal de agendamento do site
     dlg.setAttribute("aria-labelledby", "ed-titulo");
     // só texto fixo aqui; os dados do cliente entram depois via .value
+    // autofocus no título: a janela abre sem subir o teclado do celular
+    // autocomplete off: o navegador não sugere o nome/telefone do próprio barbeiro
     dlg.innerHTML =
       "<form id='ed-form' class='form-modal'>" +
-        "<h2 id='ed-titulo'>Editar agendamento</h2>" +
+        "<h2 id='ed-titulo' tabindex='-1' autofocus>Editar agendamento</h2>" +
         "<div class='campo'><label for='ed-nome'>Nome do cliente</label>" +
-          "<input id='ed-nome' maxlength='120' required></div>" +
+          "<input id='ed-nome' maxlength='120' autocomplete='off' required></div>" +
         "<div class='campo'><label for='ed-tel'>Telefone</label>" +
-          "<input id='ed-tel' type='tel' maxlength='40'></div>" +
+          "<input id='ed-tel' type='tel' inputmode='tel' maxlength='40' autocomplete='off'></div>" +
         "<div class='campo'><label for='ed-svc'>Serviço</label><select id='ed-svc' required></select></div>" +
         "<div class='campo'><label for='ed-barb'>Barbeiro</label><select id='ed-barb' required></select></div>" +
         "<div class='linha'>" +

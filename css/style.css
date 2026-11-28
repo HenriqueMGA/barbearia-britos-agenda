@@ -230,6 +230,21 @@ header .wrap {
   }
 }
 
+/* celulares bem estreitos (320px, ou fonte do sistema aumentada): mais folga no menu */
+@media (max-width: 340px) {
+  header .wrap {
+    gap: 8px;
+  }
+
+  .links {
+    gap: 10px;
+  }
+
+  .links .link {
+    letter-spacing: 0.03em;
+  }
+}
+
 /* ---------- Botões (chips) ---------- */
 /* As cores vêm de variáveis para o mesmo botão funcionar no escuro e
    dentro de painéis claros (.light): --fill é a cor que preenche no hover. */
@@ -641,6 +656,11 @@ li.next .badge {
   display: grid;
   gap: 18px;
   padding: clamp(22px, 5vw, 36px);
+}
+
+/* o título recebe o foco ao abrir só para não subir o teclado; sem contorno no clique */
+.form-modal h2:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .form-modal h2 {
